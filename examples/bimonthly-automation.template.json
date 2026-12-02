@@ -1,0 +1,30 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=<IANA_TIMEZONE> 0 9 15 */2 *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Classify and clean up Gmail automatically using the gmail-auto-organizer skill. First read ~/.gemini/config/plugins/gmail/skills/gmail/SKILL.md and run `gmail readonly labels --json` to map all existing label IDs. IMPORTANT execution rules: run every command as a direct bare `gmail` invocation (never wrap commands in shell variables, loops, pipes, or file redirections); never put double quotes inside a Gmail search query (use parentheses like `subject:(Bank Name)`); use `--` before queries starting with `-`; and process searches sequentially in chunks of `--max 400` to stay within Gmail API rate limits. Perform these steps: (1) Find OTP / One-Time Password emails in `in:inbox (subject:OTP OR subject:(One Time Password))`, exclude any unrelated non-OTP support tickets (`Ticket Received`/`Ticket Closed`), and move verified OTPs to `TRASH` (removing `INBOX`) via `gmail mutate batch-modify`. (2) Scan `category:promotions older_than:1y`: move Bank emails to `Bank/<Bank Name>` (creating any missing sub-label with `gmail mutate create-label`), move actionable notices (credit scores, IPO/depository/MF regulatory updates, bill receipts/due alerts, MFA/security alerts, direct employer talent emails) to `Finance & Investments`, `Account & Security`, or `Career & Jobs` (removing `INBOX,CATEGORY_PROMOTIONS`), and move no-action promos to `TRASH` (removing `INBOX,CATEGORY_PROMOTIONS`). (3) Scan `in:inbox` for any configured special folders (e.g., `Certifications` and employer folders) and move verified matches while removing `INBOX,CATEGORY_PROMOTIONS`. (4) Classify all remaining `in:inbox` emails into their matching subject folders (`Bank/<Bank Name>`, `Finance & Investments`, `Career & Jobs`, `Orders & Shopping`, `Bills & Utilities`, `Travel & Hospitality`, `Social & Communities`, `Education & Learning`, `Account & Security`, `Promotions & Marketing`, `Updates & Notifications`, and `Personal & Correspondence`), removing `INBOX` (and `CATEGORY_PROMOTIONS` on non-promo folders) via `gmail mutate batch-modify`. (5) Verify `in:inbox` and `category:promotions older_than:1y` counts and output a concise summary of emails moved per folder and trashed."
+  ],
+  "restart_policy": "always",
+  "display_name": "Bi-Monthly Gmail Auto-Classifier",
+  "description": "Every 2nd month on the 15th at 9:00 AM, deletes OTPs and old no-action promos (>1 year) and classifies all Inbox emails into subject, bank, company, and certification folders.",
+  "agent_permissions": {
+    "access_grants": [
+      "read_file(/path/to/.gemini/config/plugins/gmail/skills/gmail/SKILL.md)",
+      "command(gmail)",
+      "command(gmail readonly)",
+      "command(gmail readonly labels)",
+      "command(gmail readonly labels --json)",
+      "command(gmail readonly get-label)",
+      "command(gmail readonly search)",
+      "command(gmail readonly read)",
+      "command(gmail readonly get)",
+      "command(gmail mutate)",
+      "command(gmail mutate create-label)",
+      "command(gmail mutate batch-modify)",
+      "command(gmail mutate trash)"
+    ]
+  }
+}
