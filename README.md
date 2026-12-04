@@ -5,7 +5,7 @@ An Antigravity skill that helps you declutter and organize your Gmail mailbox—
 ## What It Does
 
 - **Organize by Topic**: Groups emails into clean folders (labels) such as Finance, Shopping, Bills, Travel, Jobs, Social, Education, Security, and Updates.
-- **Per-Bank & Custom Folders**: Automatically detects your banks and creates dedicated folders per bank (e.g., `Bank/<Bank Name>`), plus any custom folders you ask for (such as employers, clients, projects, or certificates).
+- **Per-Bank Folders**: Automatically detects your banks and creates dedicated folders per bank (e.g., `Bank/<Bank Name>`).
 - **Safe Clutter Cleanup**: Finds expired OTP / verification-code emails and old promotions (> 1 year) that require no action, keeps anything important or actionable, and moves only verified clutter to Trash (recoverable for 30 days).
 - **Large Mailbox Ready**: Safely processes mailboxes with tens of thousands of emails in batches without hitting Gmail rate limits.
 - **Optional Scheduling**: Includes a template if you want Antigravity to repeat the cleanup automatically (e.g., monthly or every 2 months).
@@ -64,7 +64,6 @@ cp -r gmail-auto-organizer/.agents/skills/gmail-auto-organizer /path/to/your-pro
 - *"Organize my entire Gmail inbox into topic folders and separate bank emails by bank name."*
 - *"Check promotions older than 1 year—delete marketing clutter with no action needed, and move important or bank emails to folders."*
 - *"Delete all expired OTP emails."*
-- *"Create folders for [Company Name] and [Certifications] and scan my whole mailbox for them."*
 
 ---
 
