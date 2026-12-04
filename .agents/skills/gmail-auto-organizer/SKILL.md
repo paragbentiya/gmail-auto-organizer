@@ -1,8 +1,8 @@
 ---
 name: gmail-auto-organizer
 description: >-
-  Audit, clean up, and classify Gmail mailboxes into customizable topic, bank,
-  and custom folders using the Gmail plugin CLI. Supports safely trashing
+  Audit, clean up, and classify Gmail mailboxes into customizable topic and bank
+  folders using the Gmail plugin CLI. Supports safely trashing
   expired OTPs and no-action old promotions, sorting bank emails into per-bank
   folders, and organizing large inboxes in rate-safe batches. Use when the user
   asks to organize Gmail, classify emails into folders, clean old promotions,
@@ -39,7 +39,7 @@ Safely audit, clean up, and organize a Gmail mailbox of any size using the `gmai
    gmail readonly labels --json
    gmail readonly get-label INBOX --json
    ```
-2. Sample 100–200 recent messages across `category:updates`, `category:personal`, `category:promotions`, and `category:social` to identify the user's specific banks, employers, subscriptions, and top senders.
+2. Sample 100–200 recent messages across `category:updates`, `category:personal`, `category:promotions`, and `category:social` to identify the user's specific banks, subscriptions, and top senders.
 
 ### 2. Clean Up Expired OTPs (When Requested)
 
@@ -71,11 +71,10 @@ Create only the labels needed for the user's mailbox with `gmail mutate create-l
   - `Promotions & Marketing`
   - `Updates & Notifications`
   - `Personal & Correspondence`
-- **Custom user-requested folders** (e.g., `Certifications`, `<Employer/Client Name>`, `<Project>`): Use `-` or `&` instead of `/` when combining names into one flat folder; only use `/` when nesting sub-labels. Scan `-in:trash -in:spam` and filter out generic job-board/newsletter digests so only genuine emails match.
 
 ### 5. Classify & Move Emails
 
-Run `in:inbox` rules in order from most specific to broadest (banks and custom folders first, then topic domains, then remaining Gmail category sweeps like `category:social`, `category:promotions`, `category:updates`, and remaining `in:inbox` → `Personal & Correspondence`), removing `INBOX` (and `CATEGORY_PROMOTIONS` for non-promo folders) via `gmail mutate batch-modify`.
+Run `in:inbox` rules in order from most specific to broadest (banks first, then topic domains, then remaining Gmail category sweeps like `category:social`, `category:promotions`, `category:updates`, and remaining `in:inbox` → `Personal & Correspondence`), removing `INBOX` (and `CATEGORY_PROMOTIONS` for non-promo folders) via `gmail mutate batch-modify`.
 
 ### 6. Verify & Report
 
